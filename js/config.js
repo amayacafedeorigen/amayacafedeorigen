@@ -1,6 +1,5 @@
-/* Configuración pública. Estos dos datos SÍ pueden ir en el navegador.
-   Cópialos de Supabase: Project Settings > API. */
+/* Configuración pública (estos dos datos SÍ pueden estar en GitHub). */
 window.AMAYA_CONFIG = {
-  supabaseUrl: '',   // ej: https://abcdxyz.supabase.co
-  anonKey: ''        // la clave "anon public" (NUNCA la service_role)
+  supabaseUrl: 'https://cusevcnspqyqzgfrstjx.supabase.co',
+  anonKey: 'sb_publishable_M0w87a8S1RZaLZULzCEFKQ_t8d1tjJP'
 };
