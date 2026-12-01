@@ -286,8 +286,7 @@ function saveOrder() {
     },
     coupon: val('coupon') || null
   };
-  try {
-    fetch(cfg.supabaseUrl + '/functions/v1/create-order', {
+  try {    fetch(cfg.supabaseUrl + '/functions/v1/hyper-api', {
       method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json', 'apikey': cfg.anonKey, 'Authorization': 'Bearer ' + cfg.anonKey },
       body: JSON.stringify(body)
