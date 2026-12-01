@@ -14,7 +14,8 @@
 <body>
 <div style="background: #12251C; color: #F2EFE6; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55">
 
-<div class="top-wrap">
+<div class="top-wrap" id="top">
+<button class="scroll-cue" data-act="scrollDown" aria-label="Ver más"><span>Desliza</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 <svg class="bean b1" viewBox="0 0 60 40" aria-hidden="true"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#E8C25A"></ellipse><path d="M6 22C20 10 40 30 54 16" stroke="#12251C" stroke-width="3.5" fill="none" stroke-linecap="round"></path></svg>
 <svg class="bean b2" viewBox="0 0 60 40" aria-hidden="true"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#E8C25A"></ellipse><path d="M6 22C20 10 40 30 54 16" stroke="#12251C" stroke-width="3.5" fill="none" stroke-linecap="round"></path></svg>
 <svg class="bean b3" viewBox="0 0 60 40" aria-hidden="true"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#E8C25A"></ellipse><path d="M6 22C20 10 40 30 54 16" stroke="#12251C" stroke-width="3.5" fill="none" stroke-linecap="round"></path></svg>
@@ -120,7 +121,9 @@
 <div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid #3A5446">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px solid #3A5446"><span style="color: #B9C7BE">Origen</span><span style="font-weight: 600">Marquetalia, Caldas</span></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px solid #3A5446"><span style="color: #B9C7BE">Envíos</span><span style="font-weight: 600">A toda Colombia</span></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px solid #3A5446"><span style="color: #B9C7BE">Costo del envío (no incluido)</span><span style="font-weight: 600">Cerca de $20.000 COP, se paga al recibir</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px solid #3A5446"><span style="color: #B9C7BE">Costo del envío (no incluido)</span><span style="font-weight: 600">Desde $20.900 COP según la ciudad, lo pagas tú a Inter Rapidísimo</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px solid #3A5446"><span style="color: #B9C7BE">Tiempo de entrega</span><span style="font-weight: 600">3 a 4 días hábiles tras el despacho con Inter Rapidísimo</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px solid #3A5446"><span style="color: #B9C7BE">Garantía</span><span style="font-weight: 600">Si llega de mala calidad, te devolvemos el dinero</span></div>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
 <a href="https://wa.me/573126227503" class="btn btn-primary" style="background-color: var(--accent)">Pedir por WhatsApp</a>
@@ -138,19 +141,18 @@
 <div class="eyebrow" style="margin-bottom: -20px">Conócenos</div>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance">Nuestra historia</h2>
 <div class="story-box">
-<div class="story-vid"><video src="img/cosecha.mp4" autoplay muted loop playsinline preload="auto" aria-label="Video de la cosecha del café"></video><span class="stage-chip">Cosecha</span></div>
+<div class="story-vid"><video src="img/entufotoprincipal-sin-audio.mp4" autoplay muted loop playsinline preload="auto" aria-label="Video de presentación de Amaya Café de Origen"></video><span class="stage-chip">Presentación</span></div>
 <div class="story-center">
 <div style="display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 19px; color: #D5DDD7">Amaya Café de Origen viene de Marquetalia, Caldas. Muchas marcas reservan el mejor café para exportarlo; aquí el café se queda en Colombia: es 100% colombiano.</p>
 <p style="margin: 0; font-size: 19px; color: #D5DDD7">Del cultivo a la bolsa, cada paso se piensa para que lo disfrutes en tu casa, en cualquier ciudad del país.</p>
 </div>
-<button class="story-btn" data-act="playStory" style="background-color: #E0AE3C">
-<span class="play-ico" aria-hidden="true"><span class="play-ring"></span><svg width="30" height="30" viewBox="0 0 30 30"><path d="M9 4.5l17 10.5-17 10.5z" fill="#E8C25A"></path></svg></span>
-<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left"><span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.05">Juega mi historia</span><span style="font-size: 15px; font-weight: 600">Míralo con sonido</span></span>
-<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-</button>
+<a class="story-btn" href="https://amayacafedeorigen.github.io/amayacafedeorigenjuego/" target="_blank" rel="noopener">
+<span class="sb-text"><span class="sb-kicker">Videojuego · 11 misiones</span><span class="sb-title">Juega mi historia</span></span>
+<svg class="sb-arrow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</a>
 </div>
-<div class="story-vid"><video class="story-main-video" src="img/entufotoprincipal.mp4" autoplay muted loop playsinline preload="auto" aria-label="Video de presentación de Amaya Café de Origen"></video><span class="stage-chip">Presentación</span></div>
+<div class="story-vid"><video class="story-main-video" src="img/entufotoprincipal-sin-audio.mp4" autoplay muted loop playsinline preload="auto" aria-label="Video de presentación de Amaya Café de Origen"></video><span class="stage-chip">Presentación</span></div>
 </div>
 
 <!-- RECETAS: LIBRO -->
@@ -178,22 +180,23 @@
 <div class="bk-lab">Contenido</div>
 <h4 class="bk-title" style="font-size: clamp(30px, 3.6vw, 42px)">Elige tu receta</h4>
 <p class="bk-lead">Toca una receta para ir directo a su página.</p>
+<div class="bk-legend" aria-hidden="true"><span><i class="d hot"></i>Caliente</span><span><i class="d cold"></i>Frío</span><span><i class="d sweet"></i>Postre</span></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); column-gap: 20px">
-<button class="bk-row bk-btn" data-act="go1"><span class="bk-rn">1</span><span class="bk-rt">Chorreado</span><span class="bk-tag">Caliente</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go2"><span class="bk-rn">2</span><span class="bk-rt">Prensa francesa</span><span class="bk-tag">Caliente</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go3"><span class="bk-rn">3</span><span class="bk-rt">Café frío</span><span class="bk-tag cold">Frío</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go4"><span class="bk-rn">4</span><span class="bk-rt">Cafetera italiana</span><span class="bk-tag">Caliente</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go5"><span class="bk-rn">5</span><span class="bk-rt">Café helado con leche</span><span class="bk-tag cold">Frío</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go6"><span class="bk-rn">6</span><span class="bk-rt">Café con leche</span><span class="bk-tag">Caliente</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go7"><span class="bk-rn">7</span><span class="bk-rt">Capuchino casero</span><span class="bk-tag">Caliente</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go8"><span class="bk-rn">8</span><span class="bk-rt">Mocaccino</span><span class="bk-tag">Caliente</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go9"><span class="bk-rn">9</span><span class="bk-rt">Affogato</span><span class="bk-tag sweet">Postre</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go10"><span class="bk-rn">10</span><span class="bk-rt">Café bombón</span><span class="bk-tag">Caliente</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go11"><span class="bk-rn">11</span><span class="bk-rt">Frappé casero</span><span class="bk-tag cold">Frío</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go12"><span class="bk-rn">12</span><span class="bk-rt">Café con tónica</span><span class="bk-tag cold">Frío</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go13"><span class="bk-rn">13</span><span class="bk-rt">Café con panela y canela</span><span class="bk-tag">Caliente</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go14"><span class="bk-rn">14</span><span class="bk-rt">Café con naranja</span><span class="bk-tag cold">Frío</span><span class="bk-ra" aria-hidden="true">→</span></button>
-<button class="bk-row bk-btn" data-act="go15"><span class="bk-rn">15</span><span class="bk-rt">Goteo en cono (V60)</span><span class="bk-tag">Caliente</span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go1"><span class="bk-rn">1</span><span class="bk-rt">Chorreado</span><span class="bk-tag" title="Caliente"><span class="sr">Caliente</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go2"><span class="bk-rn">2</span><span class="bk-rt">Prensa francesa</span><span class="bk-tag" title="Caliente"><span class="sr">Caliente</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go3"><span class="bk-rn">3</span><span class="bk-rt">Café frío</span><span class="bk-tag cold" title="Frío"><span class="sr">Frío</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go4"><span class="bk-rn">4</span><span class="bk-rt">Cafetera italiana</span><span class="bk-tag" title="Caliente"><span class="sr">Caliente</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go5"><span class="bk-rn">5</span><span class="bk-rt">Café helado con leche</span><span class="bk-tag cold" title="Frío"><span class="sr">Frío</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go6"><span class="bk-rn">6</span><span class="bk-rt">Café con leche</span><span class="bk-tag" title="Caliente"><span class="sr">Caliente</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go7"><span class="bk-rn">7</span><span class="bk-rt">Capuchino casero</span><span class="bk-tag" title="Caliente"><span class="sr">Caliente</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go8"><span class="bk-rn">8</span><span class="bk-rt">Mocaccino</span><span class="bk-tag" title="Caliente"><span class="sr">Caliente</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go9"><span class="bk-rn">9</span><span class="bk-rt">Affogato</span><span class="bk-tag sweet" title="Postre"><span class="sr">Postre</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go10"><span class="bk-rn">10</span><span class="bk-rt">Café bombón</span><span class="bk-tag" title="Caliente"><span class="sr">Caliente</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go11"><span class="bk-rn">11</span><span class="bk-rt">Frappé casero</span><span class="bk-tag cold" title="Frío"><span class="sr">Frío</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go12"><span class="bk-rn">12</span><span class="bk-rt">Café con tónica</span><span class="bk-tag cold" title="Frío"><span class="sr">Frío</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go13"><span class="bk-rn">13</span><span class="bk-rt">Café con panela y canela</span><span class="bk-tag" title="Caliente"><span class="sr">Caliente</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go14"><span class="bk-rn">14</span><span class="bk-rt">Café con naranja</span><span class="bk-tag cold" title="Frío"><span class="sr">Frío</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
+<button class="bk-row bk-btn" data-act="go15"><span class="bk-rn">15</span><span class="bk-rt">Goteo en cono (V60)</span><span class="bk-tag" title="Caliente"><span class="sr">Caliente</span></span><span class="bk-ra" aria-hidden="true">→</span></button>
 </div>
 </div>
 </div>
@@ -746,6 +749,7 @@
 </div>
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 28px">
 
+<div data-show="stepCart" style="display: contents">
 <div data-show="noItems" style="display: contents">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; background: #1B3328; border-radius: 8px">
 <div style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 600; font-size: 22px">Tu carrito está vacío</div>
@@ -760,26 +764,27 @@
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="color: #B9C7BE">Subtotal</span><span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 30px; font-variant-numeric: tabular-nums"><span data-bind="subtotal"></span> <span style="font-family: Inter, sans-serif; font-size: 15px; font-weight: 500; color: #B9C7BE">COP</span></span></div>
-<div style="font-size: 15px; color: #B9C7BE">El envío no está incluido: cerca de $20.000 COP, se paga al recibir.</div>
+<div style="font-size: 15px; color: #B9C7BE">El envío no está incluido: desde $20.900 COP según la ciudad. Lo pagas tú a Inter Rapidísimo.</div>
 </div>
 </div>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 600; font-size: 22px">Tus datos para el envío</div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-name" style="font-size: 15px; color: #B9C7BE">Nombre</label><input id="c-name" class="cart-input" type="text" autocomplete="name" data-field="name"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-phone" style="font-size: 15px; color: #B9C7BE">Teléfono o WhatsApp</label><input id="c-phone" class="cart-input" type="tel" autocomplete="tel" data-field="phone"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-phone2" style="font-size: 15px; color: #B9C7BE">Confirmación de número</label><input id="c-phone2" class="cart-input" type="tel" autocomplete="off" placeholder="Escribe el número otra vez" aria-describedby="c-phone2-err" data-field="phone2"><div data-show="phoneMismatch" style="display: contents"><div id="c-phone2-err" role="alert" style="font-size: 14px; color: #F4A3AE">Los dos teléfonos no coinciden. Revísalos.</div></div></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-city" style="font-size: 15px; color: #B9C7BE">Ciudad</label><input id="c-city" class="cart-input" type="text" autocomplete="address-level2" data-field="city"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-address" style="font-size: 15px; color: #B9C7BE">Dirección de entrega</label><input id="c-address" class="cart-input" type="text" autocomplete="street-address" data-field="address"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-email" style="font-size: 15px; color: #B9C7BE">Correo (opcional)</label><input id="c-email" class="cart-input" type="email" autocomplete="email" data-field="email"></div>
+<div class="fld" data-fld="name"><label for="c-name">Nombre y apellido</label><input id="c-name" class="cart-input" type="text" autocomplete="name" data-field="name" placeholder="Ej: María Gómez" maxlength="60" aria-describedby="e-name"><div class="fld-err" id="e-name" role="alert" hidden></div></div>
+<div class="fld" data-fld="phone"><label for="c-phone">Celular o WhatsApp</label><div class="phone-field"><span class="phone-cc" aria-hidden="true">+57</span><input id="c-phone" class="cart-input" type="tel" inputmode="numeric" autocomplete="tel-national" data-field="phone" placeholder="300 123 4567" maxlength="12" aria-describedby="e-phone"></div><div class="fld-err" id="e-phone" role="alert" hidden></div></div>
+<div class="fld" data-fld="phone2"><label for="c-phone2">Confirma tu celular</label><div class="phone-field"><span class="phone-cc" aria-hidden="true">+57</span><input id="c-phone2" class="cart-input" type="tel" inputmode="numeric" autocomplete="off" data-field="phone2" placeholder="Escríbelo otra vez" maxlength="12" aria-describedby="e-phone2"></div><div class="fld-err" id="e-phone2" role="alert" hidden></div></div>
+<div class="fld" data-fld="dept"><label for="c-dept">Departamento</label><select id="c-dept" class="cart-input" data-field="dept" autocomplete="address-level1" aria-describedby="e-dept"><option value="">Selecciona el departamento</option></select><div class="fld-err" id="e-dept" role="alert" hidden></div></div>
+<div class="fld" data-fld="city"><label for="c-city">Ciudad o municipio</label><select id="c-city" class="cart-input" data-field="city" autocomplete="address-level2" aria-describedby="e-city" disabled><option value="">Primero elige el departamento</option></select><input id="c-cityOther" class="cart-input" type="text" data-field="cityOther" placeholder="Escribe tu municipio" maxlength="50" hidden><div class="fld-err" id="e-city" role="alert" hidden></div></div>
+<div class="fld" data-fld="address"><label for="c-address">Dirección de entrega</label><input id="c-address" class="cart-input" type="text" autocomplete="street-address" data-field="address" placeholder="Ej: Calle 10 # 5-20, barrio Centro, apto 301" maxlength="120" aria-describedby="e-address"><div class="fld-hint">Incluye calle o carrera, número y barrio.</div><div class="fld-err" id="e-address" role="alert" hidden></div></div>
+<div class="fld" data-fld="email"><label for="c-email">Correo (para tu recibo)</label><input id="c-email" class="cart-input" type="email" autocomplete="email" data-field="email" placeholder="tucorreo@ejemplo.com" maxlength="80" aria-describedby="e-email"><div class="fld-err" id="e-email" role="alert" hidden></div></div>
 <div class="priv">
 <label class="priv-row" for="c-priv"><input id="c-priv" class="priv-check" type="checkbox" data-act="togglePriv"><span>Acepto las políticas de privacidad</span></label>
 <button class="priv-read" data-act="togglePrivText" aria-expanded="false">Leer</button>
 <div data-show="privOpen" style="display: contents">
 <div class="priv-text">
 <strong>Política de privacidad de Amaya Café de Origen</strong>
-<p>Usamos tus datos (nombre, teléfono, ciudad, dirección y correo) únicamente para gestionar y entregar tu pedido y para comunicarnos contigo por WhatsApp sobre él.</p>
+<p>Usamos tus datos (nombre, teléfono, ciudad, dirección y correo) únicamente para gestionar y entregar tu pedido para comunicarnos contigo por WhatsApp y para enviarte el recibo de pago a tu correo. Guardamos tu pedido para llevar el control de pagos y envíos.</p>
 <p>No vendemos ni compartimos tus datos con terceros, salvo con la empresa de envíos, solo lo necesario para que el paquete llegue a tu dirección.</p>
 <p>Puedes pedir en cualquier momento que consultemos, corrijamos o eliminemos tus datos escribiendo a amayacafedeorigen@gmail.com, conforme a la Ley 1581 de 2012 de Colombia (protección de datos personales).</p>
 </div>
@@ -789,26 +794,71 @@
 
 <div style="display: flex; flex-direction: column; align-items: stretch; gap: 12px">
 <div data-show="canSend" style="display: contents">
-<button class="cart-pay btn btn-primary" data-act="pay" style="background-color: var(--accent); min-height: 56px; font-size: 19px">Pagar · <span data-bind="subtotal"></span> COP</button>
-<div data-show="payNotice" style="display: contents"><div role="status" style="padding: 12px 14px; border-radius: 8px; background: rgba(232,194,90,.14); border: 1px solid rgba(232,194,90,.5); font-size: 15px; color: #F2EFE6">El pago en línea se activará muy pronto. Mientras tanto puedes enviar tu pedido por WhatsApp.</div></div>
-<a class="cart-send btn btn-ghost" href="#" data-bind-href="waLink" style="min-height: 50px; text-align: center">Enviar pedido por WhatsApp</a>
+<button class="cart-pay btn btn-primary" data-act="goPay" style="background-color: var(--accent); min-height: 56px; font-size: 19px">Pagar · <span data-bind="subtotal"></span> COP</button>
 </div>
 <div data-show="cannotSend" style="display: contents">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div aria-disabled="true" style="display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; background: #2A4538; color: #8FA498; border-radius: 6px; font-weight: 600; font-size: 18px; text-align: center">Pagar</div>
+<button type="button" class="pay-off" data-act="reveal">Pagar</button>
 <div style="font-size: 15px; color: #E8C25A"><span data-bind="missingMsg"></span></div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-coupon" style="font-size: 15px; color: #B9C7BE">Cupón (opcional)</label><input id="c-coupon" class="cart-input" type="text" autocomplete="off" autocapitalize="characters" placeholder="Escribe tu código" data-field="coupon"></div>
-<div style="font-size: 14px; color: #B9C7BE">Para pagar y enviar tu pedido debes aceptar las políticas de privacidad. Con WhatsApp se abre tu pedido listo para enviarlo a Amaya Cafe.</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-coupon" style="font-size: 15px; color: #B9C7BE">Cupón (opcional)</label><input id="c-coupon" class="cart-input" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="Escribe tu código" data-field="coupon"></div>
+<div style="font-size: 14px; color: #B9C7BE">Para pagar debes aceptar las políticas de privacidad. Pagas por Nequi y nos envías el comprobante por WhatsApp.</div>
 <div data-show="hasItems" style="display: contents"><button class="cart-ghost" data-act="clearCart" style="align-self: flex-start">Vaciar carrito</button></div>
 </div>
+</div>
+
+<div data-show="stepPay" style="display: contents">
+<div class="pay-step">
+<button class="cart-ghost" data-act="backCart" style="align-self: flex-start">← Volver al carrito</button>
+<div class="pay-title">Paga por Nequi</div>
+<div class="pay-total"><span>Total de tu café</span><b><span data-bind="subtotal"></span> COP</b></div>
+<div class="pay-qr"><img src="img/nequi-qr.png" alt="Código QR de Nequi de Amaya Café de Origen" onerror="this.parentNode.classList.add('noqr');this.remove()"><div class="pay-qr-miss">Escanea el QR de Nequi o paga al número de abajo</div></div>
+<div class="pay-num">
+<span>Nequi</span><b id="nequiNum">312 622 7503</b>
+<small>A nombre de Ancizar Amaya Bernal</small>
+<button class="btn btn-ghost btn-sm" data-act="copyNequi">Copiar número</button>
+</div>
+<ol class="pay-steps">
+<li>Paga el total desde tu Nequi o banco.</li>
+<li>Toma una captura de pantalla del comprobante.</li>
+<li>Toca el botón de abajo: se abre WhatsApp con tu pedido listo.</li>
+<li>Adjunta la captura y envía el mensaje. Cuando Amaya confirme el pago te llega el recibo a tu correo.</li>
+</ol>
+<label class="pay-read" for="c-read"><input id="c-read" class="priv-check" type="checkbox" data-act="toggleRead"><span><b>Ya lo leí</b>: el envío lo pago yo a Inter Rapidísimo, la entrega tarda 3 a 4 días hábiles y el reembolso solo es posible antes de que el paquete llegue a la oficina de Inter Rapidísimo.</span></label>
+<a class="btn btn-primary pay-wa" href="#" data-act="sendWa" data-bind-href="waLink" target="_blank" rel="noopener" style="background-color: var(--accent); min-height: 56px; font-size: 18px; text-align: center">Enviar captura de pago por WhatsApp</a>
+<div class="pay-hint" data-show="readHint" style="display: contents"><div class="pay-hint-t" role="alert">Marca «Ya lo leí» para poder enviar tu captura.</div></div>
+<div class="pay-code">Tu código de pedido: <b data-bind="orderCode"></b></div>
+<div class="pay-info">
+<p><b>Envío:</b> no está incluido. Desde $20.900 COP según la ciudad; lo pagas tú a Inter Rapidísimo, no a Amaya Café de Origen.</p>
+<p><b>Entrega:</b> 3 a 4 días hábiles después de despachar con Inter Rapidísimo.</p>
+<p><b>Garantía:</b> si el café llega de mala calidad, te devolvemos el dinero.</p>
+<p><b>Reembolso:</b> es posible solo antes de que Amaya lleve el paquete a la oficina de Inter Rapidísimo.</p>
+</div>
+</div>
+</div>
+
 
 </div>
 </div>
 </div>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="mini-nav" aria-label="Navegación rápida">
+<div class="mini-in">
+<a href="#top" class="mini-brand"><img src="img/logo.png" alt="Amaya Café de Origen"><span>Producto <b>100% colombiano</b></span></a>
+<div class="mini-actions">
+<a class="btn btn-sm btn-ghost" href="#comprar">Comprar</a>
+<button class="mini-cart" data-act="openCart" aria-label="Abrir el carrito"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"></path></svg><span class="cart-badge" data-show="hasItems"><span data-bind="cartCount"></span></span></button>
+</div>
+</div>
+</header>
+<button class="to-top" data-act="toTop" aria-label="Volver arriba"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="toast" role="status" aria-live="polite"></div>
 
 <noscript>Activa JavaScript para usar el carrito.</noscript>
+<script src="js/config.js"></script>
+<script src="js/colombia.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

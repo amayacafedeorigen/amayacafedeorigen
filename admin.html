@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Pedidos · Amaya Café de Origen</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;background:#12251C;color:#F2EFE6;padding:20px}
+main{max-width:880px;margin:auto}h1{font-size:26px}
+input,button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #3A5446;background:#1B3328;color:inherit}
+button{cursor:pointer}button.ok{background:#C8374B;border-color:#C8374B;font-weight:700}
+.o{background:#1B3328;border-radius:12px;padding:16px;margin:14px 0;display:grid;gap:6px}
+.t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.b{font-weight:700}
+.s{padding:2px 10px;border-radius:99px;font-size:13px;background:#3A5446}.s.pagado{background:#2e7d4f}.s.rechazado{background:#7a2b2b}.s.pendiente{background:#8a6d1c}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#msg{color:#E8C25A}
+</style></head><body><main>
+<h1>Pedidos · Amaya Café de Origen</h1>
+<form id="login"><input id="em" type="email" placeholder="Correo" required> <input id="pw" type="password" placeholder="Contraseña" required> <button class="ok">Entrar</button></form>
+<div id="app" hidden><button id="out">Salir</button> <button id="re">Actualizar</button><div id="msg"></div><div id="list"></div></div>
+<script src="js/config.js"></script>
+<script>
+var C=window.AMAYA_CONFIG,sb=supabase.createClient(C.supabaseUrl,C.anonKey);
+var $=function(i){return document.getElementById(i)},msg=function(t){$('msg').textContent=t||''};
+var N={p500:'Café 500 g',p250:'Café 250 g'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+async function load(){
+  var r=await sb.from('orders').select('*').order('created_at',{ascending:false});
+  if(r.error){msg(r.error.message);return}
+  $('list').innerHTML=r.data.map(function(o){
+    return '<div class="o"><div class="t"><span class="b">'+esc(o.code)+'</span><span class="s '+o.status+'">'+o.status+'</span></div>'+
+    '<div>'+o.items.map(function(i){return i.qty+' x '+(N[i.id]||i.id)}).join(', ')+' · <b>$'+o.subtotal.toLocaleString('es-CO')+' COP</b></div>'+
+    '<div>'+esc(o.name)+' · '+esc(o.phone)+' · '+esc(o.email)+'</div><div>'+esc(o.address)+', '+esc(o.city)+', '+esc(o.dept)+'</div>'+
+    '<div style="opacity:.6;font-size:14px">'+new Date(o.created_at).toLocaleString('es-CO')+(o.coupon?' · cupón '+esc(o.coupon):'')+'</div>'+
+    (o.status==='pendiente'?'<div class="row"><button class="ok" data-id="'+o.id+'" data-a="approve">Aprobar pago y enviar recibo</button><button data-id="'+o.id+'" data-a="reject">Rechazar</button></div>':'')+'</div>';
+  }).join('')||'<p>Aún no hay pedidos.</p>';
+}
+async function show(){var s=(await sb.auth.getSession()).data.session;$('login').hidden=!!s;$('app').hidden=!s;if(s)load()}
+$('login').onsubmit=async function(e){e.preventDefault();var r=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(r.error)alert(r.error.message);else show()};
+$('out').onclick=async function(){await sb.auth.signOut();show()};$('re').onclick=load;
+$('list').onclick=async function(e){var b=e.target.closest('button[data-id]');if(!b)return;
+  if(b.dataset.a==='approve'&&!confirm('¿Ya viste el pago en Nequi? Se enviará el recibo al cliente.'))return;
+  b.disabled=true;msg('Procesando…');
+  var r=await sb.functions.invoke('approve-order',{body:{id:b.dataset.id,action:b.dataset.a}});
+  msg(r.error?'Error: '+r.error.message:'Listo.');load()};
+show();
+</script></main></body></html>

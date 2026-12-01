@@ -11,7 +11,7 @@ var PRODS = [
 
 var state = {
   cartOpen: false, cart: {}, form: {}, draft: {}, buy: {},
-  privOk: false, privOpen: false, payNotice: false, spread: 0
+  privOk: false, privOpen: false, payNotice: false, step: 'cart', code: '', readOk: false, readHint: false, spread: 0, touched: {}, submitted: false
 };
 
 /* ---------- plantillas ---------- */
@@ -44,7 +44,7 @@ var TPL = {
 <div class="buy-quick"><button class="chip" data-act="buy-q2" data-id="${card.id}">2</button><button class="chip" data-act="buy-q5" data-id="${card.id}">5</button><button class="chip" data-act="buy-q10" data-id="${card.id}">10</button></div>
 </div>
 <div class="buy-total">${card.preview}</div>
-<button class="add-btn btn btn-primary btn-sm" data-act="buy-add" data-id="${card.id}" style="margin-top: 6px; background-color: var(--accent)">Agregar ${card.addLabel} al carrito</button>
+<button class="add-btn btn btn-primary btn-sm" data-act="buy-add" data-id="${card.id}" style="margin-top: 6px; background-color: var(--accent)">Agregar ${card.addLabel}</button>
 <div style="min-height: 20px; font-size: 14px; font-weight: 600; color: #E8C25A">${card.inCart}</div>
 </div>`; },
   dots: function (item) { return `<button class="bk-btn" data-act="go" data-n="${item.i}" aria-label="Ir a la página ${item.n}" style="width: 24px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span class="bk-dot${item.on}"></span></button>`; }
@@ -62,6 +62,107 @@ function buyRaw(id) { return state.buy[id] !== undefined ? state.buy[id] : '1'; 
 function buyN(id) { var n = parseInt(buyRaw(id), 10); return n >= 1 ? Math.min(99, n) : 1; }
 function val(k) { return String(state.form[k] || '').trim(); }
 
+
+/* ---------- validación de datos ---------- */
+function cleanName(v) { return String(v || '').trim().replace(/\s+/g, ' '); }
+function fmtPhone(v) {
+  var d = digits(v).slice(0, 10);
+  return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 10)].filter(Boolean).join(' ');
+}
+function cityName() { return val('city') === '__otro' ? cleanName(val('cityOther')) : val('city'); }
+var CHECKS = {
+  name: function () {
+    var v = cleanName(val('name'));
+    if (!v) return 'Escribe tu nombre y apellido.';
+    if (!/^[\p{L}][\p{L}'.\- ]*$/u.test(v)) return 'Usa solo letras en el nombre.';
+    var w = v.split(' ');
+    if (w.length < 2 || w.some(function (x) { return x.replace(/[^\p{L}]/gu, '').length < 2; })) return 'Escribe tu nombre y tu apellido.';
+    if (/(\p{L})\1{3,}/u.test(v)) return 'Revisa tu nombre, parece tener letras repetidas.';
+    return '';
+  },
+  phone: function () {
+    var d = digits(val('phone'));
+    if (!d) return 'Escribe tu número de celular.';
+    if (d.length !== 10) return 'El celular debe tener 10 dígitos (ahora tiene ' + d.length + ').';
+    if (!/^3[0-5]\d{8}$/.test(d)) return 'Debe ser un celular colombiano que empiece por 3, por ejemplo 300 123 4567.';
+    if (/(\d)\1{6,}/.test(d)) return 'Revisa el número, parece incorrecto.';
+    return '';
+  },
+  phone2: function () {
+    var d = digits(val('phone2'));
+    if (!d) return 'Escribe otra vez tu celular para confirmarlo.';
+    if (d !== digits(val('phone'))) return 'Los dos números no coinciden.';
+    return '';
+  },
+  dept: function () { return val('dept') ? '' : 'Selecciona tu departamento.'; },
+  city: function () {
+    if (!val('dept')) return '';
+    if (!val('city')) return 'Selecciona tu ciudad o municipio.';
+    if (val('city') === '__otro') {
+      var c = cleanName(val('cityOther'));
+      if (c.length < 3 || !/^[\p{L}][\p{L}'.\- ]*$/u.test(c)) return 'Escribe el nombre de tu municipio (solo letras).';
+    }
+    return '';
+  },
+  address: function () {
+    var v = cleanName(val('address'));
+    if (!v) return 'Escribe la dirección de entrega.';
+    if (v.length < 8 || !/\p{L}{3,}/u.test(v)) return 'Escribe la dirección completa: calle o carrera, número y barrio.';
+    if (!/\d/.test(v)) return 'Incluye el número de la dirección (ej: Calle 10 # 5-20).';
+    return '';
+  },
+  email: function () {
+    var v = val('email');
+    if (!v) return 'Escribe tu correo: allí te enviamos el recibo del pago.';
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Escribe un correo válido, por ejemplo nombre@correo.com.';
+  },
+  coupon: function () {
+    var v = val('coupon');
+    if (!v) return '';
+    return /^[A-Za-z0-9-]{3,20}$/.test(v) ? '' : 'El cupón solo lleva letras, números o guiones (3 a 20).';
+  }
+};
+function validateAll() {
+  var out = {};
+  Object.keys(CHECKS).forEach(function (k) { var m = CHECKS[k](); if (m) out[k] = m; });
+  return out;
+}
+function renderFields() {
+  var errs = validateAll();
+  Object.keys(CHECKS).forEach(function (k) {
+    var box = $('[data-fld="' + k + '"]');
+    var input = $('#c-' + k);
+    if (!box || !input) return;
+    var show = !!errs[k] && (state.touched[k] || state.submitted);
+    var err = $('.fld-err', box);
+    err.hidden = !show;
+    err.textContent = show ? errs[k] : '';
+    input.setAttribute('aria-invalid', show ? 'true' : 'false');
+    box.classList.toggle('is-bad', show);
+    box.classList.toggle('is-ok', !errs[k] && !!val(k));
+  });
+  var other = $('#c-cityOther');
+  if (other) other.hidden = val('city') !== '__otro';
+}
+function fillDepts() {
+  var s = $('#c-dept'); if (!s) return;
+  Object.keys(window.COLOMBIA || {}).forEach(function (d) {
+    var o = document.createElement('option'); o.value = d; o.textContent = d; s.appendChild(o);
+  });
+}
+function fillCities() {
+  var s = $('#c-city'); if (!s) return;
+  var list = (window.COLOMBIA || {})[val('dept')] || [];
+  s.innerHTML = '';
+  var first = document.createElement('option');
+  first.value = ''; first.textContent = val('dept') ? 'Selecciona la ciudad o municipio' : 'Primero elige el departamento';
+  s.appendChild(first);
+  list.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; s.appendChild(o); });
+  if (val('dept')) { var x = document.createElement('option'); x.value = '__otro'; x.textContent = 'Mi municipio no aparece'; s.appendChild(x); }
+  s.disabled = !val('dept');
+  s.value = '';
+}
+
 /* ---------- cálculo del carrito ---------- */
 function compute() {
   var lines = PRODS.filter(function (p) { return qtyOf(p.id) > 0; }).map(function (p) {
@@ -74,27 +175,23 @@ function compute() {
   });
   var count = lines.reduce(function (s, l) { return s + l.qty; }, 0);
   var subtotalN = PRODS.reduce(function (s, p) { return s + p.price * qtyOf(p.id); }, 0);
-  var missing = [];
-  if (!val('name')) missing.push('nombre');
-  if (!val('phone')) missing.push('teléfono');
-  else if (!val('phone2')) missing.push('confirmación de número');
-  var phoneMismatch = !!val('phone') && !!val('phone2') && digits(val('phone')) !== digits(val('phone2'));
-  if (!val('city')) missing.push('ciudad');
-  if (!val('address')) missing.push('dirección');
-  if (!state.privOk) missing.push('aceptar las políticas de privacidad');
+  var errs = validateAll();
+  var labels = { name: 'nombre', phone: 'celular', phone2: 'confirmación del celular', dept: 'departamento', city: 'ciudad', address: 'dirección', email: 'correo', coupon: 'cupón' };
+  var bad = Object.keys(errs).map(function (k) { return labels[k]; });
+  if (!state.privOk) bad.push('aceptar las políticas de privacidad');
   var hasItems = count > 0;
-  var canSend = hasItems && missing.length === 0 && !phoneMismatch;
+  var canSend = hasItems && bad.length === 0;
   var orderLines = lines.map(function (l) { return '- ' + l.qty + ' x ' + l.name + ' (' + l.total + ')'; }).join('\n');
-  var msg = 'Hola Amaya Cafe, quiero hacer un pedido:\n' + orderLines +
-    '\nSubtotal: ' + fmt(subtotalN) + ' (el envío no está incluido, lo pago al recibir)\n\n' +
-    'Nombre: ' + val('name') + '\nTeléfono: ' + val('phone') + '\nCiudad: ' + val('city') +
-    '\nDirección: ' + val('address') + (val('email') ? '\nCorreo: ' + val('email') : '') +
-    (val('coupon') ? '\nCupón: ' + val('coupon') : '') + '\nPolíticas de privacidad: aceptadas';
+  var msg = 'Hola Amaya Café de Origen, hice un pedido y ya pagué por Nequi.\nPedido: ' + (state.code || '') + '\n' + orderLines +
+    '\nTOTAL PAGADO: ' + fmt(subtotalN) + ' COP (el envío lo pago aparte a Inter Rapidísimo)\n\n' +
+    'Nombre: ' + cleanName(val('name')) + '\nTeléfono: +57 ' + fmtPhone(val('phone')) + '\nCiudad: ' + cityName() + ', ' + val('dept') +
+    '\nDirección: ' + val('address') + '\nCorreo: ' + val('email') +
+    (val('coupon') ? '\nCupón: ' + val('coupon') : '') + '\nPolíticas de privacidad: aceptadas\n\nAdjunto la captura del pago.';
   return {
     lines: lines, count: count, subtotal: fmt(subtotalN), hasItems: hasItems,
-    canSend: canSend, phoneMismatch: phoneMismatch,
+    canSend: canSend, phoneMismatch: false, subtotalN: subtotalN, msg: msg,
     missingMsg: !hasItems ? 'Agrega al menos una bolsa al carrito.' :
-      (missing.length ? 'Completa: ' + missing.join(', ') + '.' : 'Los dos teléfonos no coinciden.'),
+      'Revisa: ' + bad.join(', ') + '.',
     waLink: 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg)
   };
 }
@@ -126,17 +223,34 @@ function renderBuy() {
   $('[data-list="buyCards"]').innerHTML = cards.map(TPL.buyCards).join('');
 }
 
+var lastCount = 0, toastTimer = null;
+function notifyAdded(n) {
+  $$('.cart-fab, .mini-cart').forEach(function (el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); });
+  var t = $('.toast'); if (!t) return;
+  t.textContent = 'Agregado al carrito · ' + n + (n === 1 ? ' bolsa' : ' bolsas');
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2200);
+}
+
 function renderCart() {
   var c = compute();
   document.body.classList.toggle('cart-open', state.cartOpen);
   var flags = {
     noItems: !c.hasItems, hasItems: c.hasItems, canSend: c.canSend, cannotSend: !c.canSend,
-    phoneMismatch: c.phoneMismatch, privOpen: state.privOpen, payNotice: state.payNotice && c.canSend
+    phoneMismatch: c.phoneMismatch, privOpen: state.privOpen, payNotice: false,
+    readHint: state.readHint && !state.readOk,
+    stepCart: state.step === 'cart' || !c.canSend, stepPay: state.step === 'pay' && c.canSend
   };
   $$('[data-show]').forEach(function (el) { el.hidden = !flags[el.getAttribute('data-show')]; });
-  var texts = { cartCount: c.count, subtotal: c.subtotal, missingMsg: c.missingMsg, pageLabel: 'Página ' + (state.spread + 1) + ' de ' + TOTAL };
+  var texts = { cartCount: c.count, subtotal: c.subtotal, orderCode: state.code, missingMsg: c.missingMsg, pageLabel: 'Página ' + (state.spread + 1) + ' de ' + TOTAL };
   $$('[data-bind]').forEach(function (el) { var k = el.getAttribute('data-bind'); if (k in texts) el.textContent = texts[k]; });
   $$('[data-bind-href="waLink"]').forEach(function (a) { a.setAttribute('href', c.waLink); });
+  if (c.count > lastCount) notifyAdded(c.count);
+  lastCount = c.count;
+  renderFields();
+  var rd = $('#c-read'); if (rd) rd.checked = state.readOk;
+  var wa = $('.pay-wa'); if (wa) wa.classList.toggle('is-off', !state.readOk);
   var priv = $('#c-priv'); if (priv) priv.checked = state.privOk;
   var pr = $('.priv-read'); if (pr) pr.setAttribute('aria-expanded', state.privOpen ? 'true' : 'false');
   $('[data-list="lines"]').innerHTML = c.lines.map(TPL.lines).join('');
@@ -158,10 +272,33 @@ function renderBook() {
 
 function goTo(n) { state.spread = Math.max(0, Math.min(TOTAL - 1, n)); renderBook(); }
 
+/* ---------- guardar pedido (Supabase) ---------- */
+function saveOrder() {
+  var cfg = window.AMAYA_CONFIG || {};
+  if (!cfg.supabaseUrl || !cfg.anonKey) return;
+  var c = compute();
+  var body = {
+    code: state.code,
+    items: c.lines.map(function (l) { return { id: l.id, qty: l.qty }; }),
+    customer: {
+      name: cleanName(val('name')), phone: '+57' + val('phone').replace(/\D/g, ''), email: val('email'),
+      dept: val('dept'), city: cityName(), address: val('address')
+    },
+    coupon: val('coupon') || null
+  };
+  try {
+    fetch(cfg.supabaseUrl + '/functions/v1/create-order', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'apikey': cfg.anonKey, 'Authorization': 'Bearer ' + cfg.anonKey },
+      body: JSON.stringify(body)
+    }).catch(function () {});
+  } catch (e) {}
+}
+
 /* ---------- acciones ---------- */
 var ACTIONS = {
   openCart: function () { state.cartOpen = true; renderCart(); },
-  closeCart: function () { state.cartOpen = false; state.payNotice = false; renderCart(); },
+  closeCart: function () { state.cartOpen = false; state.step = 'cart'; renderCart(); },
   showCoffee: function () {
     state.cartOpen = false; renderCart();
     setTimeout(function () {
@@ -176,12 +313,42 @@ var ACTIONS = {
     v.loop = false; v.muted = false; v.controls = true; v.currentTime = 0;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   },
+  toTop: function () { window.scrollTo({ top: 0, behavior: 'smooth' }); },
+  scrollDown: function () { var tk = $('.tick'); window.scrollTo({ top: tk ? tk.offsetTop : window.innerHeight, behavior: 'smooth' }); },
   prev: function () { goTo(state.spread - 1); },
   next: function () { goTo(state.spread + 1); },
   go: function (el) { goTo(parseInt(el.getAttribute('data-n'), 10)); },
   togglePriv: function (el) { state.privOk = !!el.checked; renderCart(); },
   togglePrivText: function () { state.privOpen = !state.privOpen; renderCart(); },
-  pay: function () { state.payNotice = true; renderCart(); },
+  reveal: function () {
+    state.submitted = true; renderCart();
+    var order = ['name', 'phone', 'phone2', 'dept', 'city', 'address', 'email', 'coupon'], errs = validateAll();
+    for (var i = 0; i < order.length; i++) {
+      if (errs[order[i]]) { var el = $('#c-' + order[i]); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } return; }
+    }
+    if (!state.privOk) { var pc = $('#c-priv'); if (pc) { pc.scrollIntoView({ behavior: 'smooth', block: 'center' }); pc.focus({ preventScroll: true }); } }
+  },
+  goPay: function () {
+    if (!compute().canSend) return;
+    if (!state.code) state.code = 'AMY-' + Math.random().toString(36).slice(2, 6).toUpperCase() + Date.now().toString(36).slice(-2).toUpperCase();
+    state.step = 'pay'; state.readOk = false; state.readHint = false; renderCart();
+    var sc = $('.cart-panel > div:nth-child(2)'); if (sc) sc.scrollTop = 0;
+  },
+  backCart: function () { state.step = 'cart'; renderCart(); },
+  copyNequi: function (el) {
+    var done = function () { el.textContent = '¡Copiado!'; setTimeout(function () { el.textContent = 'Copiar número'; }, 1800); };
+    try { navigator.clipboard.writeText('3126227503').then(done, done); } catch (e) { done(); }
+  },
+  toggleRead: function (el) { state.readOk = !!el.checked; state.readHint = false; renderCart(); },
+  sendWa: function (el, e) {
+    if (!state.readOk) {
+      if (e) e.preventDefault();
+      state.readHint = true; renderCart();
+      var r = $('.pay-read'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    saveOrder();
+  },
   clearCart: function () { state.cart = {}; renderCart(); },
   'line-minus': function (el) { var id = el.getAttribute('data-id'); setQty(id, qtyOf(id) - 1); delete state.draft[id]; renderCart(); },
   'line-plus': function (el) { var id = el.getAttribute('data-id'); setQty(id, qtyOf(id) + 1); delete state.draft[id]; renderCart(); },
@@ -200,13 +367,18 @@ document.addEventListener('click', function (e) {
   var fn = ACTIONS[el.getAttribute('data-act')];
   if (!fn) return;
   if (el.tagName === 'A' && el.getAttribute('href') === '#') e.preventDefault();
-  fn(el);
+  fn(el, e);
 });
 
 document.addEventListener('input', function (e) {
   var t = e.target;
   if (t.hasAttribute('data-field')) {
-    state.form[t.getAttribute('data-field')] = t.value;
+    var f = t.getAttribute('data-field');
+    if (f === 'phone' || f === 'phone2') { t.value = fmtPhone(t.value); if (f === 'phone2' && digits(t.value).length >= 10) state.touched.phone2 = true; }
+    if (f === 'coupon') t.value = t.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    state.form[f] = t.value;
+    if (f === 'dept') { state.form.city = ''; state.form.cityOther = ''; state.touched.city = false; fillCities(); }
+    if (f === 'city' && t.value !== '__otro') state.form.cityOther = '';
     keepFocus(renderCart);
     return;
   }
@@ -228,6 +400,7 @@ document.addEventListener('focusout', function (e) {
   var t = e.target;
   if (!t.hasAttribute) return;
   var id;
+  if (t.hasAttribute('data-field')) { state.touched[t.getAttribute('data-field')] = true; renderFields(); return; }
   if (t.hasAttribute('data-qty-line')) {
     id = t.getAttribute('data-qty-line');
     delete state.draft[id];
@@ -239,6 +412,56 @@ document.addEventListener('focusout', function (e) {
   }
 });
 
+/* barra de progreso, menú rápido y botón de subir */
+(function () {
+  var bar = $('.progress i'), mini = $('.mini-nav'), up = $('.to-top'), ticking = false;
+  function onScroll() {
+    var y = window.scrollY || 0, max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    if (mini) mini.classList.toggle('show', y > window.innerHeight * 0.75);
+    if (up) up.classList.toggle('show', y > 1200);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+})();
+
+/* inclinación suave de la foto principal y luz que sigue al cursor */
+(function () {
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!fine || reduce) return;
+  var hb = $('.hv-box'), top = $('.top-wrap');
+  if (hb) {
+    hb.addEventListener('pointermove', function (e) {
+      var r = hb.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      hb.style.transform = 'perspective(900px) rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg)';
+    });
+    hb.addEventListener('pointerleave', function () { hb.style.transform = ''; });
+  }
+  if (top) {
+    top.addEventListener('pointermove', function (e) {
+      var r = top.getBoundingClientRect();
+      top.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      top.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  }
+})();
+
+/* aparición suave al hacer scroll */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var els = $$('.stage, .story-box, .bk-book, .shot, .sec h2');
+  els.forEach(function (el, i) { el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+fillDepts();
+fillCities();
 renderCart();
 renderBook();
 })();
