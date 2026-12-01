@@ -1,85 +1,120 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FAF8F3">
 <title>Pedidos · Amaya Café de Origen</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--bg:#F5F4F0;--card:#fff;--line:#E4E1D8;--fg:#1B2A22;--mut:#6B766F;--acc:#1F8F4E;--gold:#B98A12;--goldbg:#FBF1D0;--wa:#1FA85A;--ok:#1F8F4E;--bad:#6B766F}
+:root{--bg:#FAF8F3;--paper:#fff;--ink:#14261D;--mut:#667269;--line:#E7E2D4;--soft:#F3F0E6;--green:#1E5B3A;--green2:#174A2F;--gold:#A87A1C;--goldbg:#F8EDCD;--okbg:#DFF0E5}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;font:17px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:0 0 90px}
-main{max-width:760px;margin:0 auto;padding:0 18px}
-h1{font-size:24px;margin:22px 0 4px}
-input,button,a.btn{font:inherit;min-height:50px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
-input{width:100%;font-weight:400}
-button,a.btn{cursor:pointer}
-button:disabled{opacity:.5;cursor:default}
-button.ok,.ok{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.wa,a.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff;font-size:18px;min-height:56px}
-.danger{color:#4A5650;border-color:var(--line);background:#fff}
-#login{display:grid;gap:12px;margin-top:18px}
-.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 18px}
-.top-in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.auto{min-height:44px;padding:8px 14px;border-radius:99px;font-size:15px}
-.auto .dot{width:10px;height:10px;border-radius:50%;background:#B8BDB9}
-.auto.on{border-color:#BFE3CE;background:#EEF9F2;color:var(--ok)}
-.auto.on .dot{background:var(--ok);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.sm{min-height:44px;padding:8px 14px;font-size:15px}
-.hint{color:var(--mut);font-size:14px;margin:0 0 14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.st small{color:var(--mut);display:block;font-size:14px}.st b{font-size:26px}
-.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;margin:14px 0}
-.chips button{white-space:nowrap;min-height:44px;border-radius:99px;padding:8px 18px}
-.chips button.on{background:var(--fg);color:#fff;border-color:var(--fg)}
-.o{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;display:grid;gap:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.o.pendiente{border-left-color:var(--gold)}.o.pagado{border-left-color:var(--ok)}.o.rechazado{border-left-color:var(--bad)}
-.t{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.code{font-weight:800;font-size:20px;letter-spacing:.04em}
-.s{padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700;background:var(--goldbg);color:var(--gold)}
-.s.pagado{background:#E3F5EA;color:var(--ok)}.s.rechazado{background:#ECEDEB;color:#6B766F}
-.total{font-size:28px;font-weight:800}
-.mut{color:var(--mut);font-size:15px}
-.items{background:#F7F6F2;border-radius:12px;padding:12px 14px}
-.who{display:grid;gap:2px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row .full{grid-column:1/-1}
-#msg{min-height:24px;color:var(--gold);font-weight:600;margin:4px 0}
-.copy{background:none;border:0;min-height:0;padding:6px 0;color:var(--mut);text-decoration:underline;font-weight:400;font-size:15px;justify-self:start}
-.ov{position:fixed;inset:0;background:rgba(20,30,25,.5);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:20}
-.ov[hidden]{display:none}
-.dlg{background:#fff;border-radius:20px;padding:24px;max-width:420px;width:100%;display:grid;gap:14px}
-.dlg h2{margin:0;font-size:21px}.dlg p{margin:0;color:var(--mut)}
-@media(min-width:600px){.ov{align-items:center}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+h1,h2,.num{font-family:'Bricolage Grotesque',Inter,sans-serif}
+/* barra superior */
+.bar{position:sticky;top:0;z-index:5;background:rgba(250,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{height:38px;width:auto;display:block}
+.brand b{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;letter-spacing:-.01em}
+.sw{display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;min-height:44px;font:inherit;font-size:14px;color:var(--mut);cursor:pointer}
+.sw i{width:38px;height:22px;border-radius:99px;background:#CFCBBD;position:relative;transition:background .2s;flex:none}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on i{background:var(--green)}.sw.on i::after{transform:translateX(16px)}
+.sw.on{color:var(--ink)}
+.links{display:flex;gap:4px}
+.lk{background:none;border:0;font:inherit;font-size:14px;font-weight:500;color:var(--ink);padding:10px 10px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+/* entrar */
+#login{display:grid;gap:12px;margin:32px 0}
+#login h2{margin:0 0 4px;font-size:28px;letter-spacing:-.02em}
+input{font:inherit;width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+/* botones */
+.b{font:inherit;font-weight:600;font-size:16px;min-height:52px;padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.b:hover{border-color:#C9C3AE}
+.b:disabled{opacity:.5;cursor:default}
+.b.pri{background:var(--green);border-color:var(--green);color:#fff}
+.b.pri:hover{background:var(--green2)}
+.b.chat{color:var(--green);border-color:#BBD5C4;background:#F4FAF6}
+.b svg{width:19px;height:19px;flex:none}
+/* resumen */
+.hint{color:var(--mut);font-size:13px;margin:16px 0 10px}
+.sum{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sum div{padding:14px 16px}
+.sum div:nth-child(odd){border-right:1px solid var(--line)}
+.sum div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.sum small{display:block;color:var(--mut);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.sum b{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.01em}
+#msg{min-height:22px;color:var(--gold);font-weight:500;font-size:14px;margin:10px 0 0}
+/* buscar y pestañas */
+.q{margin:18px 0 6px}
+.tabs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--line);margin:8px 0 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:15px;font-weight:500;color:var(--mut);padding:12px 0;min-height:46px;white-space:nowrap;cursor:pointer;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--green);font-weight:600}
+.tabs em{font-style:normal;font-size:12px;background:var(--soft);border-radius:99px;padding:1px 7px;margin-left:5px}
+/* pedido */
+.o{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:#FDFCF9}
+.code{font:600 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.st.pagado{color:var(--green)}.st.pagado::before{background:var(--green)}
+.st.rechazado{color:var(--mut)}.st.rechazado::before{background:#A9ADA9}
+.st.pendiente{color:var(--gold)}
+.ob{padding:16px 18px;display:grid;gap:16px}
+.when{color:var(--mut);font-size:13px}
+.lines{display:grid;gap:4px}
+.lines div{display:flex;gap:10px}.lines b{min-width:26px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:12px}
+.tot span{color:var(--mut);font-size:14px}
+.tot b{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;letter-spacing:-.01em}
+.dl{display:grid;grid-template-columns:84px 1fr;gap:6px 12px;margin:0;font-size:15px}
+.dl dt{color:var(--mut);font-size:13px;padding-top:2px}
+.dl dd{margin:0;word-break:break-word}
+.acts{display:grid;gap:10px}
+.acts .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.acts .three .b{padding:10px 6px;font-size:14px;min-height:48px;flex-direction:column;gap:3px}
+.acts .three .b.chat{grid-column:auto}
+.minor{display:flex;justify-content:center;gap:24px;border-top:1px solid var(--line);margin:0 -18px -16px;padding:2px 18px}
+.minor button{background:none;border:0;font:inherit;font-size:14px;color:var(--mut);min-height:48px;padding:0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.empty{color:var(--mut);padding:32px 0;text-align:center}
+/* confirmación */
+.ov{position:fixed;inset:0;background:rgba(20,38,29,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.dlg{background:var(--paper);border-radius:16px 16px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));width:100%;max-width:460px;display:grid;gap:12px}
+.dlg h2{margin:0;font-size:22px;letter-spacing:-.01em}.dlg p{margin:0 0 6px;color:var(--mut)}
+@media(min-width:560px){.ov{align-items:center}.dlg{border-radius:16px}}
+@media(max-width:380px){.brand b{display:none}}
 </style></head><body>
-<div class="top" id="topbar" hidden><div class="top-in">
-  <button class="auto on" id="auto" aria-pressed="true"><span class="dot"></span><span id="autoTxt">Auto · 30 s</span></button>
-  <div style="display:flex;gap:8px"><button class="sm" id="re">↻ Actualizar</button><button class="sm" id="out">Salir</button></div>
-</div></div>
-<main>
-<h1>Pedidos · Amaya Café de Origen</h1>
-<form id="login"><input id="em" type="email" placeholder="Correo" autocomplete="username" required><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password" required><button class="ok">Entrar</button></form>
+<header class="bar" id="topbar" hidden><div class="wrap">
+  <button class="sw on" id="auto" aria-pressed="true"><i></i><span id="autoTxt">Auto · 30 s</span></button>
+  <div class="links"><button class="lk" id="re">Actualizar</button><button class="lk" id="out">Salir</button></div>
+</div></header>
+<div class="wrap">
+<div class="brand" style="padding:18px 0 4px"><img src="img/logo.png" alt=""><b>Pedidos</b></div>
+<form id="login"><h2>Entrar</h2><input id="em" type="email" placeholder="Correo" autocomplete="username" required><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password" required><button class="b pri">Entrar</button><div id="lmsg" style="color:var(--gold);font-size:14px"></div></form>
 <div id="app" hidden>
   <p class="hint" id="upd"></p>
-  <div id="msg" role="status"></div>
-  <div class="stats">
-    <div class="st"><small>Pendientes</small><b id="s-pend">0</b></div>
-    <div class="st"><small>Pedidos pagados</small><b id="s-paid">0</b></div>
-    <div class="st"><small>Vendido hoy</small><b id="s-today">$0</b></div>
-    <div class="st"><small>Vendido en total</small><b id="s-total">$0</b></div>
+  <div class="sum">
+    <div><small>Pendientes</small><b id="s-pend">0</b></div>
+    <div><small>Pagados</small><b id="s-paid">0</b></div>
+    <div><small>Vendido hoy</small><b id="s-today">$0</b></div>
+    <div><small>Vendido total</small><b id="s-total">$0</b></div>
   </div>
-  <input id="q" type="search" placeholder="Buscar por nombre, ciudad, código o teléfono">
-  <div class="chips" id="chips">
-    <button data-f="pendiente" class="on">Pendientes</button><button data-f="pagado">Pagados</button><button data-f="rechazado">Rechazados</button><button data-f="todos">Todos</button>
+  <div id="msg" role="status"></div>
+  <div class="q"><input id="q" type="search" placeholder="Buscar nombre, ciudad, código o teléfono"></div>
+  <div class="tabs" id="chips">
+    <button data-f="pendiente" class="on">Pendientes <em id="c-pend">0</em></button><button data-f="pagado">Pagados</button><button data-f="rechazado">Rechazados</button><button data-f="todos">Todos</button>
   </div>
   <div id="list"></div>
 </div>
-</main>
+</div>
 <div class="ov" id="ov" hidden><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dt">
   <h2 id="dt"></h2><p id="dp"></p>
-  <button class="ok" id="dy"></button><button id="dn">Cancelar</button>
+  <button class="b pri" id="dy"></button><button class="b" id="dn">Cancelar</button>
 </div></div>
 <script src="js/config.js"></script>
 <script>
@@ -91,20 +126,24 @@ var N={p500:'Café Amaya 500 g',p250:'Café Amaya 250 g'};
 var ALL=[],filter='pendiente',autoOn=true,left=30,busy=false;
 try{if(localStorage.getItem('amaya_auto')==='0')autoOn=false}catch(e){}
 var cop=function(n){return '$'+Number(n).toLocaleString('es-CO')};
-var fdate=function(d){return new Date(d).toLocaleString('es-CO',{timeZone:'America/Bogota',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+var fdate=function(d){return new Date(d).toLocaleString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
 var dayKey=function(d){return new Date(d).toLocaleDateString('en-CA',{timeZone:'America/Bogota'})};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-
-/* confirmación propia (más cómoda en celular) */
+var IC={
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>',
+ tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.3 1.5a11 11 0 0 0 6 6l1.5-2.3L20 15.5V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
 function ask(title,text,yes){return new Promise(function(res){
   $('dt').textContent=title;$('dp').textContent=text;$('dy').textContent=yes;$('ov').hidden=false;
   function end(v){$('ov').hidden=true;$('dy').onclick=$('dn').onclick=null;res(v)}
   $('dy').onclick=function(){end(true)};$('dn').onclick=function(){end(false)};
 })}
-
 function render(){
   var today=dayKey(new Date()),paid=ALL.filter(function(o){return o.status==='pagado'});
-  $('s-pend').textContent=ALL.filter(function(o){return o.status==='pendiente'}).length;
+  var pend=ALL.filter(function(o){return o.status==='pendiente'}).length;
+  $('s-pend').textContent=pend;$('c-pend').textContent=pend;
   $('s-paid').textContent=paid.length;
   $('s-total').textContent=cop(paid.reduce(function(s,o){return s+o.subtotal},0));
   $('s-today').textContent=cop(paid.filter(function(o){return dayKey(o.paid_at||o.created_at)===today}).reduce(function(s,o){return s+o.subtotal},0));
@@ -115,19 +154,21 @@ function render(){
   $('list').innerHTML=rows.map(function(o){
     var digits=o.phone.replace(/\D/g,'');
     var wam='Hola '+o.name.split(' ')[0]+', te escribimos de Amaya Café de Origen por tu pedido '+o.code+'.';
-    return '<article class="o '+o.status+'"><div class="t"><span class="code">'+esc(o.code)+'</span><span class="s '+o.status+'">'+o.status+'</span></div>'+
-    '<div class="mut">'+fdate(o.created_at)+(o.coupon?' · cupón '+esc(o.coupon):'')+'</div>'+
-    '<div class="items">'+o.items.map(function(i){return esc(i.qty)+' × '+esc(N[i.id]||i.id)}).join('<br>')+'</div>'+
-    '<div class="total">'+cop(o.subtotal)+' <span class="mut" style="font-weight:400;font-size:15px">COP · sin envío</span></div>'+
-    '<div class="who"><b>'+esc(o.name)+'</b><span>'+esc(o.city)+', '+esc(o.dept)+'</span><span>'+esc(o.address)+'</span><span class="mut">'+esc(o.email)+' · '+esc(o.phone)+'</span></div>'+
-    (o.receipt_sent_at?'<div class="mut">✓ Recibo enviado '+fdate(o.receipt_sent_at)+'</div>':'')+
-    '<div class="row">'+
-    '<a class="btn wa full" target="_blank" rel="noopener" href="https://wa.me/'+digits+'?text='+encodeURIComponent(wam)+'">💬 Chatear con el cliente</a>'+
-    '<a class="btn" href="tel:'+esc(o.phone)+'">📞 Llamar</a><button class="copy" data-copy="'+esc(o.address+', '+o.city+', '+o.dept)+'">Copiar dirección</button>'+
-    (o.status==='pendiente'?'<button class="ok full" data-id="'+o.id+'" data-a="approve">Aprobar pago y enviar recibo</button><button class="full" data-id="'+o.id+'" data-a="reject">Rechazar pedido</button>':'')+
-    '<button class="danger full" data-id="'+o.id+'" data-a="delete" data-code="'+esc(o.code)+'">🗑 Borrar pedido</button>'+
+    var pending=o.status==='pendiente';
+    return '<article class="o"><div class="oh"><span class="code">'+esc(o.code)+'</span><span class="st '+o.status+'">'+o.status.charAt(0).toUpperCase()+o.status.slice(1)+'</span></div>'+
+    '<div class="ob"><div class="when">'+fdate(o.created_at)+(o.coupon?' · Cupón '+esc(o.coupon):'')+'</div>'+
+    '<div class="lines">'+o.items.map(function(i){return '<div><b>'+esc(i.qty)+'×</b><span>'+esc(N[i.id]||i.id)+'</span></div>'}).join('')+'</div>'+
+    '<div class="tot"><span>Total · sin envío</span><b>'+cop(o.subtotal)+'</b></div>'+
+    '<dl class="dl"><dt>Cliente</dt><dd><b>'+esc(o.name)+'</b></dd><dt>Ciudad</dt><dd>'+esc(o.city)+', '+esc(o.dept)+'</dd><dt>Dirección</dt><dd>'+esc(o.address)+'</dd><dt>Correo</dt><dd>'+esc(o.email)+'</dd><dt>Celular</dt><dd>'+esc(o.phone)+'</dd></dl>'+
+    (o.receipt_sent_at?'<div class="when" style="display:flex;gap:6px;align-items:center;color:var(--green)"><span style="width:16px;height:16px;display:inline-flex">'+IC.ok+'</span>Recibo enviado el '+fdate(o.receipt_sent_at)+'</div>':'')+
+    '<div class="acts">'+
+    (pending?'<button class="b pri" data-id="'+o.id+'" data-a="approve">Aprobar pago y enviar recibo</button>':'')+
+    '<div class="three"><a class="b chat" target="_blank" rel="noopener" href="https://wa.me/'+digits+'?text='+encodeURIComponent(wam)+'">'+IC.chat+'Chatear</a>'+
+    '<a class="b" href="tel:'+esc(o.phone)+'">'+IC.tel+'Llamar</a>'+
+    '<button class="b" data-copy="'+esc(o.address+', '+o.city+', '+o.dept)+'">'+IC.copy+'<span>Copiar dirección</span></button></div></div>'+
+    '<div class="minor">'+(pending?'<button data-id="'+o.id+'" data-a="reject">Rechazar pedido</button>':'')+'<button data-id="'+o.id+'" data-a="delete" data-code="'+esc(o.code)+'">Borrar pedido</button></div>'+
     '</div></article>';
-  }).join('')||'<p class="mut">No hay pedidos en esta vista.</p>';
+  }).join('')||'<p class="empty">No hay pedidos en esta vista.</p>';
 }
 async function load(quiet){
   if(busy)return;busy=true;if(!quiet)msg('Cargando…');
@@ -135,7 +176,7 @@ async function load(quiet){
   busy=false;
   if(r.error){msg(r.error.message);return}
   ALL=r.data;if(!quiet)msg('');render();
-  $('upd').textContent='Actualizado a las '+new Date().toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  $('upd').textContent='Actualizado a las '+new Date().toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour:'numeric',minute:'2-digit',second:'2-digit'});
   left=30;
 }
 function paintAuto(){
@@ -148,13 +189,13 @@ setInterval(function(){
   left--;if(left<=0){left=30;load(true)}paintAuto();
 },1000);
 async function show(){var s=(await sb.auth.getSession()).data.session;$('login').hidden=!!s;$('app').hidden=!s;$('topbar').hidden=!s;if(s)load()}
-$('login').onsubmit=async function(e){e.preventDefault();var r=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(r.error)alert(r.error.message);else show()};
+$('login').onsubmit=async function(e){e.preventDefault();var r=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(r.error)$('lmsg').textContent=r.error.message;else show()};
 $('out').onclick=async function(){await sb.auth.signOut();show()};
 $('re').onclick=function(){load()};$('q').oninput=render;
 $('chips').onclick=function(e){var b=e.target.closest('button[data-f]');if(!b)return;filter=b.dataset.f;[].forEach.call($('chips').children,function(x){x.classList.toggle('on',x===b)});render()};
 $('list').onclick=async function(e){
   var c=e.target.closest('button[data-copy]');
-  if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='¡Copiada!'}catch(x){}return}
+  if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.querySelector('span').textContent='Copiada'}catch(x){}return}
   var b=e.target.closest('button[data-id]');if(!b)return;
   var a=b.dataset.a,id=b.dataset.id;
   if(a==='approve'&&!await ask('¿Aprobar este pago?','Confirma que ya viste el dinero en Nequi. Se enviará el recibo al correo del cliente.','Sí, aprobar y enviar recibo'))return;
